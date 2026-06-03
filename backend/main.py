@@ -104,12 +104,15 @@ async def lifespan(app: FastAPI):
         conn.execute(text("CREATE INDEX IF NOT EXISTS idx_users_email ON users (email)"))
         conn.execute(text("CREATE INDEX IF NOT EXISTS idx_audit_fecha ON login_audit (fecha DESC)"))
 
-        # Insertar usuarios de prueba si la tabla está vacía
-        if not conn.execute(text("SELECT COUNT(*) FROM users")).scalar():
-            for nombre, email, pwd, rol in [
-                ("Administrador", "admin@retail.com",    "admin123",    "administrador"),
-                ("Analista",      "analista@retail.com", "analista123", "analista"),
-            ]:
+        # Insertar usuarios de prueba si no existen (verifica por email, no por COUNT)
+        for nombre, email, pwd, rol in [
+            ("Administrador", "admin@retail.com",    "admin123",    "administrador"),
+            ("Analista",      "analista@retail.com", "analista123", "analista"),
+        ]:
+            ya_existe = conn.execute(
+                text("SELECT id FROM users WHERE email = :e"), {"e": email}
+            ).fetchone()
+            if not ya_existe:
                 conn.execute(
                     text("INSERT INTO users (nombre, email, password_hash, rol) VALUES (:n,:e,:h,:r)"),
                     {"n": nombre, "e": email, "h": hash_password(pwd), "r": rol},
