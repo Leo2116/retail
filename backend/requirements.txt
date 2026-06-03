@@ -1,0 +1,13 @@
+# backend/requirements.txt
+# Instalar con: pip install -r requirements.txt
+
+fastapi>=0.111.0        # Framework web principal
+uvicorn>=0.29.0         # Servidor ASGI
+sqlalchemy>=2.0.0       # Conexión a PostgreSQL (usa text() para queries parametrizadas)
+psycopg2-binary>=2.9.9  # Driver PostgreSQL nativo
+python-dotenv>=1.0.0    # Carga de variables desde .env
+bcrypt>=4.1.0           # Hashing de contraseñas
+PyJWT>=2.8.0            # Generación y verificación de tokens JWT
+pydantic[email]>=2.0.0  # Validación de datos de entrada (incluye EmailStr)
+pandas>=2.0.0           # Procesamiento de archivos CSV/Excel en el endpoint de upload
+openpyxl>=3.1.0         # Soporte para archivos .xlsx en pandas

@@ -1,0 +1,76 @@
+# ── Entornos virtuales Python ─────────────────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+
+# ── Variables de entorno (credenciales — NUNCA subir) ─────────────────────────
+.env
+.env.local
+.env.*.local
+backend/.env
+etl/.env
+frontend/.env.local
+frontend/.env*.local
+*.env
+
+# ── Scripts temporales / debugging ───────────────────────────────────────────
+backend/check_cols.py
+**/check_cols.py
+**/*_test_*.py
+**/*_debug*.py
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# ── Node.js / Next.js ─────────────────────────────────────────────────────────
+node_modules/
+**/node_modules/
+.next/
+frontend/.next/
+frontend-pos/dist/
+*.tsbuildinfo
+
+# ── Power BI / datos sensibles ────────────────────────────────────────────────
+*.pbix
+*.pbmx
+*.pbit
+**/*.pbix
+
+# ── Archivos de datos con info real ───────────────────────────────────────────
+*.csv
+*.xlsx
+*.xls
+data/
+datasets/
+
+# ── Sistema operativo ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# ── IDEs ──────────────────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.suo
+*.user
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+
+# ── Caches ────────────────────────────────────────────────────────────────────
+.cache/
+.eslintcache
